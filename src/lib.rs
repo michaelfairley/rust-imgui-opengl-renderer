@@ -194,7 +194,7 @@ impl Renderer {
         }
     }
 
-    pub fn render<'ui>(&self, ui: Ui<'ui>) {
+    pub fn render<'ui>(&self,ctx: &mut Context) {
         use imgui::{DrawCmd, DrawCmdParams, DrawIdx, DrawVert};
 
         let gl = &self.gl;
@@ -243,8 +243,8 @@ impl Renderer {
             #[cfg(not(target_arch = "wasm32"))]
             gl.PolygonMode(gl::FRONT_AND_BACK, gl::FILL);
 
-            let [width, height] = ui.io().display_size;
-            let [scale_w, scale_h] = ui.io().display_framebuffer_scale;
+            let [width, height] = ctx.io().display_size;
+            let [scale_w, scale_h] = ctx.io().display_framebuffer_scale;
 
             let fb_width = width * scale_w;
             let fb_height = height * scale_h;
@@ -294,7 +294,7 @@ impl Renderer {
                 field_offset::<DrawVert, _, _>(|v| &v.col) as _,
             );
 
-            let draw_data = ui.render();
+            let draw_data = ctx.render();
 
             for draw_list in draw_data.draw_lists() {
                 let vtx_buffer = draw_list.vtx_buffer();
